@@ -6,25 +6,26 @@ import { todoReducer } from "../reduces/todoReducer";
 import { Form } from "../componentes/Form";
 import { TodoList } from "../componentes/TodoList";
 
-// Recuperamos las tareas de localStorage.
+// Recuperamos las tareas de localStorage, si no hay array vacio
+// React ejecuta init para recuperar las tareas de localStorage.
 const init = () => {
-  return JSON.parse(localStorage.getItem('todos')) || [];
+  return JSON.parse(localStorage.getItem('tareas')) || [];
 };
 
 const TodoPage = () => {
 
   // Inicializamos el estado con useReducer.
-  const [todos, dispatch] = useReducer(todoReducer, [], init);
+  const [tareas, dispatch] = useReducer(todoReducer, [], init);
 
   // Guardamos los cambios en localStorage.
   useEffect(() => {
-    localStorage.setItem('todos', JSON.stringify(todos));
-  }, [todos]);
+    localStorage.setItem('tareas', JSON.stringify(tareas));
+  }, [tareas]);
 
   // Añadir tarea.
   const handleNewTodo = (newTodo) => {
     dispatch({
-      type: 'add todo',
+      type: 'añadir tarea',
       payload: newTodo,
     });
   };
@@ -32,7 +33,7 @@ const TodoPage = () => {
   // Eliminar tarea.
   const handleDeleteTodo = (id) => {
     dispatch({
-      type: 'delete todo',
+      type: 'borrar tarea',
       payload: id,
     });
   };
@@ -40,7 +41,7 @@ const TodoPage = () => {
   // Cambiar estado de la tarea.
   const handleToggleTodo = (id) => {
     dispatch({
-      type: 'toggle todo',
+      type: 'toggle estado tarea',
       payload: id,
     });
   };
@@ -49,12 +50,10 @@ const TodoPage = () => {
     <main>
       <h1>Todo List</h1>
 
-      <hr />
-
       <Form onNewTodo={handleNewTodo} />
 
       <TodoList
-        todos={todos}
+        tareas={tareas}
         handleDeleteTodo={handleDeleteTodo}
         handleToggleTodo={handleToggleTodo}
       />
@@ -72,8 +71,8 @@ Estamos pasando una función al componente Form mediante una prop llamada onNewT
 - handleNewTodo: función que tenemos definida en el padre.
 ¿Qué conseguimos? Que Form pueda avisar a TodoPage cuando se crea una nueva tarea.
 
-<TodoList todos={todos} handleDeleteTodo={handleDeleteTodo} handleToggleTodo={handleToggleTodo} />
-todos	Array de tareas para Mostrar las tareas.
+<TodoList tareas={tareas} handleDeleteTodo={handleDeleteTodo} handleToggleTodo={handleToggleTodo} />
+tareas	Array de tareas para Mostrar las tareas.
 handleDeleteTodo	Función	Eliminar una tarea.
 handleToggleTodo	Función	Marcar una tarea como completada o pendiente.
 

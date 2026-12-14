@@ -10,7 +10,7 @@ export const Form = ({ onNewTodo }) => {
     if (!tarea) return;
 
     // Creamos el objeto de la nueva tarea.
-    const newTodo = {
+    const nuevaTarea = {
       id: Date.now(),
       todo: tarea,
       description: descripcion,
@@ -19,7 +19,7 @@ export const Form = ({ onNewTodo }) => {
     };
 
     // Enviamos la tarea al componente padre.
-    onNewTodo(newTodo);
+    onNewTodo(nuevaTarea);
 
     // Limpiamos el formulario.
     ev.target.reset();

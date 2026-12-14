@@ -1,20 +1,20 @@
-
-
 import { Todo } from "./Todo";
 
-export const TodoList = ({ todos, handleDeleteTodo, handleToggleTodo }) => {
+// Recibimos las tareas y las funciones del componente padre.
+export const TodoList = ({ tareas, handleDeleteTodo, handleToggleTodo }) => {
 
   return (
     <section>
       <h2>Mostrar tareas</h2>
 
       <ul>
-        {todos.map((item) => (
+        {/* Recorremos el array para mostrar cada tarea. */}
+        {tareas.map((tarea) => (
           <Todo
-            key={item.id}
-            item={item}
-            handleDeleteTodo={handleDeleteTodo}
-            handleToggleTodo={handleToggleTodo}
+            key={tarea.id} // Identificador único de cada tarea.
+            tarea={tarea} // Pasamos el objeto tarea con sus datos
+            handleDeleteTodo={handleDeleteTodo} // Función para eliminarla.
+            handleToggleTodo={handleToggleTodo} // Función para cambiar su estado.
           />
         ))}
       </ul>

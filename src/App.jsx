@@ -51,7 +51,7 @@ QUE NECESITO PARA MODIFICAR ESO, EL ID BORRAR, EL BODY EN CREAR, EL ID Y EL BODY
 
 Por convención, una action es un objeto con dos propiedades:
 
-    type (obligatoria): un string que describe qué acción ha ocurrido (ej. 'add todo').
+    type (obligatoria): un string que describe qué acción ha ocurrido (ej. 'añadir tarea').
     payload (opcional): los datos necesarios para ejecutar esa actualización (ej. el nuevo objeto tarea o el id a eliminar).
 
 SIEMPRE TIENE QUE RETORNAR UN ESTADO
