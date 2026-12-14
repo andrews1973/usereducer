@@ -5,7 +5,7 @@ function App() {
 
   return (
     <>
-      <header>Cabecer</header>
+      <header>Cabecera</header>
 
       <main>
         <TodoPage/>

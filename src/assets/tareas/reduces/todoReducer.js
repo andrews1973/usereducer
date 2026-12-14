@@ -10,18 +10,10 @@ export const todoReducer = (state = [], {type, payload}) => {
     case 'delete todo':
       return state.filter((todo) => todo.id !== payload);
 
-    case 'update todo':
-      return state.map((todo) => {
-        if (todo.id === payload.id) {
-          return { ...todo, tarea: payload.tarea };
-        }
-        return todo;
-      });
-
     case 'toggle todo':
       return state.map((todo) => {
         if (todo.id === payload) {  
-          return { ...todo, completed: !todo.completed };
+          return { ...todo, done: !todo.done }; // Si coincide, devuelve una copia del objeto con done invertido.
         }
         return todo;
       });

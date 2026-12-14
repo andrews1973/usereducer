@@ -1,0 +1,216 @@
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  padding: 1rem;
+}
+
+main{
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #1e293b;
+  margin-bottom: 1rem;
+}
+
+hr {
+  border: none;
+  border-top: 2px solid #e2e8f0;
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 2rem 0 1rem;
+}
+
+/* FORMULARIO */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  background-color: white;
+  padding: 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #3b82f6;
+  border-color: transparent;
+}
+
+/* BOTONES */
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 0.7rem 1rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+form button {
+  background-color: #2563eb;
+  color: white;
+}
+
+form button:hover {
+  background-color: #1d4ed8;
+}
+
+/* LISTA DE TAREAS */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 10px;
+  border-left: 5px solid #2563eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ESTADO DE LAS TAREAS */
+.black {
+  color: #1e293b;
+}
+
+.grey {
+  color: #94a3b8;
+  border-left-color: #94a3b8;
+  background-color: #f8fafc;
+  text-decoration: line-through;
+}
+
+/* BOTONES DE CADA TAREA */
+li button:first-of-type {
+  background-color: #ef4444;
+  color: white;
+}
+
+li button:first-of-type:hover {
+  background-color: #dc2626;
+}
+
+li button:last-of-type {
+  background-color: #16a34a;
+  color: white;
+}
+
+li button:last-of-type:hover {
+  background-color: #15803d;
+}
+
+/* TABLET Y ESCRITORIO */
+@media (min-width: 768px) {
+  body {
+    padding: 2rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  li {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  li button {
+    margin-right: 0.5rem;
+  }
+
+}
+
+
+/* CABECERA */
+header {
+  width: 100%;
+  background-color: #1e293b;
+  color: white;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  color: white;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+/* FOOTER */
+footer {
+  width: 100%;
+  background-color: #1e293b;
+  color: #cbd5e1;
+  padding: 1.5rem 1rem;
+  margin-top: 3rem;
+  text-align: center;
+  border-radius: 12px;
+}
+
+footer p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* TABLET Y ESCRITORIO */
+@media (min-width: 600px) {
+  header {
+    padding: 2rem;
+  }
+
+  header h1 {
+    font-size: 2.2rem;
+  }
+
+  footer {
+    padding: 2rem;
+  }
+}
