@@ -1,4 +1,4 @@
-// Recibimos la tarea y las funciones del componente padre.
+// Recibimos la tarea y las funciones del componente padre, las necesita porque aqui estan los botones eliminar y toogle.
 export const Todo = ({ tarea, handleDeleteTodo, handleToggleTodo }) => {
   return (
     // Aplicamos una clase CSS dependiendo de si la tarea está completada.
@@ -18,9 +18,7 @@ export const Todo = ({ tarea, handleDeleteTodo, handleToggleTodo }) => {
         {/* Al hacer clic, cambiamos el estado de la tarea. */}
         <button onClick={() => handleToggleTodo(tarea.id)}>
           {/* El texto cambia dependiendo de si está completada o pendiente. */}
-          {tarea.done
-            ? 'Marcar como pendiente'
-            : 'Marcar como completada'}
+          {tarea.done ? 'Marcar como pendiente' : 'Marcar como completada'}
         </button>
       </span>
 
