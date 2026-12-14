@@ -1,5 +1,8 @@
 // el estado inicial es un array vacío, actions es un objeto que tiene type y payload, 
-    // el type es obligatorio y el payload es opcional
+// el type es obligatorio y el payload es opcional
+
+
+
 export const todoReducer = (state = [], action) => { 
     
   switch (action.type) {
