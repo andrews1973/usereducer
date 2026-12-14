@@ -1,15 +1,16 @@
-import { useState } from 'react'
 import './App.css'
-import { TodoPage } from './pages/TodoPage'
+import TodoPage from './assets/tareas/pages/TodoPage'
 
 function App() {
 
   return (
     <>
       <header>Cabecer</header>
+
       <main>
         <TodoPage/>
       </main>
+      
       <footer>Pie depagina</footer>
     </>
   )
